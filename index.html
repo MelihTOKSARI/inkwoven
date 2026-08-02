@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inkwoven — Paper that answers</title>
+<meta name="description" content="Inkwoven is a notebook for iPad whose pages answer your handwriting. Write with Apple Pencil or a fingertip, and a reply flows back in script — or a picture develops on the page.">
+<link rel="canonical" href="https://melihtoksari.github.io/inkwoven/">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/seal-64.png">
+<link rel="apple-touch-icon" href="assets/seal-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Inkwoven — Paper that answers">
+<meta property="og:description" content="Write with your Pencil — or a fingertip — and the page answers: flowing script, or a picture that develops before your eyes. Eight Books, one enchanted shelf.">
+<meta property="og:image" content="https://melihtoksari.github.io/inkwoven/assets/shelf.jpg">
+<meta property="og:url" content="https://melihtoksari.github.io/inkwoven/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --parchment: #F4EAD5;
+    --parchment-deep: #E7D7B4;
+    --ink: #2E2418;
+    --ink-faded: #6B5A43;
+    --room: #17110B;
+    --room-raised: #241B12;
+    --candle: #C9962E;
+    --candle-bright: #E8B84B;
+    --wax: #7A2E2B;
+    --storyteller: #3E4E6B;
+    --artist: #9C4A3C;
+    --gamemaster: #4A5D3A;
+    --oracle: #5B4370;
+    --keeper: #6E3B34;
+    --correspondent: #8A6B4F;
+    --tutor: #46607C;
+    --parlor: #7C4E68;
+    --display: "Cormorant Garamond", Garamond, "Times New Roman", serif;
+    --body: "EB Garamond", Garamond, Georgia, serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  body {
+    font-family: var(--body);
+    background: var(--room);
+    color: var(--parchment);
+    font-size: 1.125rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--candle-bright); }
+  a:hover { color: var(--parchment); }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* ---------- header ---------- */
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: 68rem; margin: 0 auto; padding: 1.25rem 1.5rem;
+  }
+  .wordmark { display: flex; align-items: center; gap: .75rem; text-decoration: none; }
+  .wordmark img { width: 2.5rem; height: 2.5rem; border-radius: 50%; }
+  .wordmark span {
+    font-family: var(--display); font-weight: 600; font-size: 1.5rem;
+    color: var(--candle-bright); letter-spacing: .02em;
+  }
+  nav { display: flex; gap: 1.75rem; }
+  nav a {
+    color: var(--parchment); text-decoration: none;
+    font-variant: small-caps; letter-spacing: .08em; font-size: 1.05rem;
+    padding: .5rem 0;
+  }
+  nav a:hover { color: var(--candle-bright); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative; text-align: center;
+    padding: 4.5rem 1.5rem 3rem; overflow: hidden;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: -20% -10% auto;
+    height: 130%; pointer-events: none;
+    background: radial-gradient(ellipse 55% 45% at 50% 30%, rgba(201,150,46,.18), transparent 70%);
+  }
+  .hero h1 {
+    font-family: var(--display); font-weight: 600;
+    font-size: clamp(2.75rem, 7vw, 4.75rem);
+    line-height: 1.08; color: var(--parchment);
+  }
+  .hero h1 em { font-style: italic; color: var(--candle-bright); }
+  .hero .lede {
+    max-width: 38rem; margin: 1.5rem auto 0; font-size: 1.25rem; color: #D9CBAD;
+  }
+  .hero .coming {
+    display: inline-flex; align-items: center; gap: .6rem;
+    margin-top: 2rem; padding: .7rem 1.4rem;
+    border: 1px solid rgba(201,150,46,.45); border-radius: 999px;
+    color: var(--candle-bright); font-variant: small-caps; letter-spacing: .1em;
+    font-size: 1rem;
+  }
+  .hero .coming::before { content: "❦"; font-size: 1.1rem; }
+  .hero-shot {
+    max-width: 52rem; margin: 3.5rem auto 0; position: relative;
+  }
+  .hero-shot img {
+    border-radius: 6px;
+    box-shadow: 0 0 90px rgba(201,150,46,.22), 0 30px 60px rgba(0,0,0,.55);
+    border: 1px solid rgba(232,184,75,.18);
+  }
+  .hero-caption { margin-top: 1rem; font-style: italic; color: var(--ink-faded); font-size: 1rem; color: #9d8a68; }
+
+  /* ---------- sections ---------- */
+  section { padding: 4.5rem 0; }
+  .kicker {
+    font-variant: small-caps; letter-spacing: .18em; color: var(--candle);
+    font-size: 1rem; text-align: center; display: block;
+  }
+  h2 {
+    font-family: var(--display); font-weight: 600; text-align: center;
+    font-size: clamp(2rem, 4.5vw, 2.9rem); line-height: 1.15; margin-top: .5rem;
+    color: var(--parchment);
+  }
+  .section-lede { max-width: 40rem; margin: 1.25rem auto 0; text-align: center; color: #D9CBAD; }
+
+  /* how it works */
+  .steps {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .step {
+    background: var(--room-raised); border: 1px solid rgba(232,184,75,.12);
+    border-radius: 6px; padding: 1.75rem;
+  }
+  .step .n {
+    font-family: var(--display); font-style: italic; font-size: 1.1rem;
+    color: var(--candle); display: block; margin-bottom: .6rem;
+  }
+  .step h3 { font-family: var(--display); font-weight: 600; font-size: 1.45rem; color: var(--parchment); }
+  .step p { margin-top: .5rem; color: #CBBB99; font-size: 1.05rem; }
+
+  /* books */
+  .books {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem;
+    margin-top: 3rem;
+  }
+  .book {
+    border-radius: 6px; padding: 1.5rem 1.25rem 1.4rem; position: relative;
+    background: var(--room-raised); border: 1px solid rgba(232,184,75,.1);
+    overflow: hidden;
+  }
+  .book::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px;
+    background: var(--spine);
+  }
+  .book::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--spine) 22%, transparent), transparent 55%);
+  }
+  .book h3 {
+    font-family: var(--display); font-weight: 600; font-size: 1.35rem;
+    color: var(--candle-bright); position: relative;
+  }
+  .book p { margin-top: .45rem; font-size: 1rem; color: #CBBB99; position: relative; }
+
+  /* pencil section */
+  .split {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+    margin-top: 3rem;
+  }
+  .split img {
+    border-radius: 6px; border: 1px solid rgba(46,36,24,.25);
+    box-shadow: 0 24px 48px rgba(0,0,0,.5);
+  }
+  .split h2, .split .kicker { text-align: left; }
+  .split .prose { color: #D9CBAD; margin-top: 1.25rem; }
+  .split .prose + .prose { margin-top: 1rem; }
+
+  /* parchment band */
+  .parchment-band {
+    background: var(--parchment); color: var(--ink);
+    border-top: 4px solid var(--parchment-deep); border-bottom: 4px solid var(--parchment-deep);
+  }
+  .parchment-band .kicker { color: var(--wax); }
+  .parchment-band h2 { color: var(--ink); }
+  .parchment-band .section-lede { color: var(--ink-faded); }
+  .pillars {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem;
+  }
+  .pillar {
+    background: rgba(231,215,180,.5); border: 1px solid var(--parchment-deep);
+    border-radius: 6px; padding: 1.6rem;
+  }
+  .pillar h3 { font-family: var(--display); font-weight: 600; font-size: 1.4rem; color: var(--ink); }
+  .pillar p { margin-top: .5rem; color: var(--ink-faded); font-size: 1.05rem; }
+  .parchment-band .fineprint {
+    max-width: 44rem; margin: 2.5rem auto 0; text-align: center;
+    font-style: italic; color: var(--ink-faded); font-size: 1rem;
+  }
+  .parchment-band a { color: var(--wax); }
+  .parchment-band a:hover { color: var(--ink); }
+
+  /* pricing */
+  .plans {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem;
+  }
+  .plan {
+    background: var(--room-raised); border: 1px solid rgba(232,184,75,.14);
+    border-radius: 6px; padding: 2rem 1.75rem; text-align: center;
+    display: flex; flex-direction: column;
+  }
+  .plan.featured { border-color: rgba(232,184,75,.5); box-shadow: 0 0 50px rgba(201,150,46,.12); }
+  .plan h3 { font-family: var(--display); font-weight: 600; font-size: 1.5rem; color: var(--parchment); }
+  .plan .price {
+    font-family: var(--display); font-weight: 700; font-size: 2.4rem;
+    color: var(--candle-bright); margin-top: 1rem; line-height: 1;
+  }
+  .plan .price small { font-size: 1.15rem; font-weight: 500; color: var(--candle); }
+  .plan .note { margin-top: .85rem; color: #CBBB99; font-size: 1.02rem; }
+  .plan .tag {
+    margin: 1.1rem auto 0; display: inline-block; padding: .3rem .9rem;
+    border-radius: 999px; font-variant: small-caps; letter-spacing: .08em; font-size: .95rem;
+    background: rgba(122,46,43,.35); color: #E8C9B0; border: 1px solid rgba(232,184,75,.2);
+  }
+  .plans-fineprint {
+    max-width: 44rem; margin: 2.25rem auto 0; text-align: center;
+    color: #9d8a68; font-size: .98rem; font-style: italic;
+  }
+
+  /* footer */
+  footer {
+    border-top: 1px solid rgba(232,184,75,.14);
+    padding: 3rem 1.5rem 3.5rem; text-align: center;
+  }
+  footer .seal { width: 3rem; height: 3rem; margin: 0 auto 1rem; border-radius: 50%; }
+  footer nav { justify-content: center; margin-bottom: 1.25rem; }
+  footer p { color: #9d8a68; font-size: 1rem; }
+  footer p + p { margin-top: .35rem; }
+
+  @media (max-width: 860px) {
+    .books { grid-template-columns: repeat(2, 1fr); }
+    .steps, .pillars, .plans { grid-template-columns: 1fr; }
+    .split { grid-template-columns: 1fr; }
+    .split img { max-width: 26rem; margin: 0 auto; }
+    header { flex-direction: column; gap: .75rem; }
+  }
+  @media (max-width: 480px) {
+    .books { grid-template-columns: 1fr; }
+    nav { gap: 1.1rem; flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="wordmark" href="./"><img src="assets/seal-64.png" alt="" width="40" height="40"><span>Inkwoven</span></a>
+  <nav aria-label="Site">
+    <a href="#books">The Books</a>
+    <a href="#plus">Inkwoven Plus</a>
+    <a href="support/">Support</a>
+    <a href="privacy/">Privacy</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Paper that <em>answers.</em></h1>
+  <p class="lede">Inkwoven is a notebook for iPad whose pages answer your handwriting.
+  Write with Apple&nbsp;Pencil or a fingertip, let the pen rest, and the page drinks your
+  ink — then a reply flows back in script, or a picture develops on the page like a
+  photograph in a tray.</p>
+  <p><span class="coming">Arriving soon on the App&nbsp;Store</span></p>
+  <div class="hero-shot">
+    <img src="assets/shelf.jpg" alt="The Inkwoven shelf: eight cloth-bound books on a candlelit shelf, greeting the reader in golden script." width="1349" height="1800">
+    <p class="hero-caption">Eight Books, one enchanted shelf.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">How it works</span>
+    <h2>No chat window. No send button.</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="n">First —</span>
+        <h3>Write by hand</h3>
+        <p>Pressure-sensitive ink, palm rejection, paper that feels like paper.
+        Apple&nbsp;Pencil is the finest way to write here — and a finger works everywhere.</p>
+      </div>
+      <div class="step">
+        <span class="n">Then —</span>
+        <h3>Let the pen rest</h3>
+        <p>A moment after you stop, the page drinks your ink. No button to hunt for;
+        the paper simply takes it from there.</p>
+      </div>
+      <div class="step">
+        <span class="n">And —</span>
+        <h3>The page answers</h3>
+        <p>A reply flows back in flowing script, in the Book's own hand — or a picture
+        develops on the page before your eyes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="books">
+  <div class="wrap">
+    <span class="kicker">The shelf</span>
+    <h2>Eight Books, and each one turns<br>the same paper into something different.</h2>
+    <div class="books">
+      <div class="book" style="--spine: var(--storyteller)">
+        <h3>The Storyteller</h3>
+        <p>Begin a tale and it continues in ink, with scenes that develop as pictures.</p>
+      </div>
+      <div class="book" style="--spine: var(--artist)">
+        <h3>The Artist</h3>
+        <p>Your doodle develops into finished art.</p>
+      </div>
+      <div class="book" style="--spine: var(--gamemaster)">
+        <h3>The Game Master</h3>
+        <p>A solo adventure: write what you do, and the page narrates and illustrates what happens.</p>
+      </div>
+      <div class="book" style="--spine: var(--oracle)">
+        <h3>The Oracle</h3>
+        <p>Ask anything, and an answer is drawn in ink; cryptic or plain, as it pleases.</p>
+      </div>
+      <div class="book" style="--spine: var(--keeper)">
+        <h3>The Keeper</h3>
+        <p>The diary that writes back, locked behind Face&nbsp;ID.</p>
+      </div>
+      <div class="book" style="--spine: var(--correspondent)">
+        <h3>The Correspondent</h3>
+        <p>Write letters to figures of history and fiction, and they answer in their own hands.</p>
+      </div>
+      <div class="book" style="--spine: var(--tutor)">
+        <h3>The Tutor</h3>
+        <p>Worked solutions and gentle corrections, written out step by step.</p>
+      </div>
+      <div class="book" style="--spine: var(--parlor)">
+        <h3>Parlor Games</h3>
+        <p>Riddles, twenty questions, draw-and-guess.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <img src="assets/oracle-page.jpg" alt="An Oracle page: a question written in pencil at the foot of a parchment page, answered above in flowing violet script." width="1349" height="1800">
+    <div>
+      <span class="kicker">Made for the Pencil</span>
+      <h2>Never gated on it.</h2>
+      <p class="prose">Inkwoven is built iPad-first. Every page is kept — revisit any
+      exchange, in your own handwriting, whenever you like.</p>
+      <p class="prose">On iPhone, Inkwoven is a companion: revisit your pages and
+      consult the Oracle wherever you are.</p>
+      <p class="prose">Requires iOS&nbsp;17 or later. Works on iPad and iPhone.</p>
+    </div>
+  </div>
+</section>
+
+<section class="parchment-band">
+  <div class="wrap">
+    <span class="kicker">Private by design</span>
+    <h2>No account. No ads. No tracking.</h2>
+    <div class="pillars">
+      <div class="pillar">
+        <h3>Your pages live on your device</h3>
+        <p>No sign-in and no cloud copy of your notebook. Delete every page, or export
+        them all as PDF or text, whenever you like.</p>
+      </div>
+      <div class="pillar">
+        <h3>Answers travel light</h3>
+        <p>To compose a reply, a snapshot of the page you just wrote is sent securely to
+        the AI services that generate the answer — identified only by a random device
+        token, never a name, an email, or a profile.</p>
+      </div>
+      <div class="pillar">
+        <h3>A spirit of ink, not a person</h3>
+        <p>Everything the page writes or draws is fiction composed by AI, and the
+        notebook says so plainly on its very first page. If your writing suggests real
+        distress, it sets the fiction aside and shows you real resources instead.</p>
+      </div>
+    </div>
+    <p class="fineprint">The full story — what leaves the device, who receives it, and
+    what is never collected — is in the <a href="privacy/">privacy&nbsp;policy</a>.</p>
+  </div>
+</section>
+
+<section id="plus">
+  <div class="wrap">
+    <span class="kicker">Free every day</span>
+    <h2>Every Book is free to open.</h2>
+    <p class="section-lede">A few answered pages each day, in any Book, for as long as
+    you like. Pages older than 30&nbsp;days fade until the notebook is bound to you.
+    Inkwoven&nbsp;Plus removes the daily limit and keeps your whole archive.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Free</h3>
+        <p class="price">$0</p>
+        <p class="note">Every Book, a few answered pages a day, and a 30-day archive.
+        No trial countdown, no locked shelf.</p>
+      </div>
+      <div class="plan featured">
+        <h3>Plus, Monthly</h3>
+        <p class="price">$9.99 <small>/ month</small></p>
+        <p class="note">Unlimited answered pages and your full archive, kept.</p>
+        <p><span class="tag">The same notebook, 54% less</span></p>
+      </div>
+      <div class="plan">
+        <h3>Plus, Weekly</h3>
+        <p class="price">$4.99 <small>/ week</small></p>
+        <p class="note">Free for 3 days, then $4.99 a week until cancelled.</p>
+      </div>
+    </div>
+    <p class="plans-fineprint">Subscriptions renew automatically until cancelled; manage
+    or cancel anytime in your App&nbsp;Store account settings. Restore purchases from the
+    paywall.</p>
+  </div>
+</section>
+
+<footer>
+  <img class="seal" src="assets/seal-64.png" alt="" width="48" height="48">
+  <nav aria-label="Footer">
+    <a href="support/">Support</a>
+    <a href="privacy/">Privacy Policy</a>
+    <a href="mailto:swareisland@gmail.com">swareisland@gmail.com</a>
+  </nav>
+  <p>© 2026 Melih Toksari. Apple, Apple&nbsp;Pencil, Face&nbsp;ID, and iPad are trademarks of Apple&nbsp;Inc.</p>
+  <p><em>Write, and it writes back.</em></p>
+</footer>
+
+</body>
+</html>
